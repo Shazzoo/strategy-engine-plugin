@@ -2,6 +2,7 @@
 
 namespace Shazzoo\StrategyEngine\Support\Seo;
 
+use Illuminate\Pagination\Paginator;
 use Shazzoo\StrategyEngine\Models\ContentStudioArticle;
 use Shazzoo\StrategyEngine\Support\ArticleRoutes;
 use Shazzoo\StrategyEngine\Support\Provenance\ProvenanceSchema;
@@ -14,7 +15,9 @@ final class ArticleSeoBuilder
         $appName = config('app.name');
         $title = __('strategy-engine::content_studio.index_title')." - {$appName}";
 
-        $currentPage = request()->get('page', 1);
+        /* Alleen een geheel getal vanaf 1; al het andere is pagina 1. Deze
+           waarde komt in de titel en de JSON-LD. */
+        $currentPage = Paginator::resolveCurrentPage();
         $canonical = $this->articleIndexUrl($locale);
         $alternates = $this->indexAlternates($locale);
 
